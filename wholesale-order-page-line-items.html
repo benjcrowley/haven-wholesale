@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order | Haven Wellness Wholesale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/conso-serif" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-gray: #545a6d;
+            --dark-gray-light: #dddee2;
+            --gray-light: #f8f6f3;
+            --gray-light-50: #fcfbf8;
+            --dark-gray-100: #111216;
+            --sky: #93a5d0;
+            --sky-10: rgba(147, 165, 208, 0.1);
+            --sky-20: rgba(147, 165, 208, 0.2);
+            --earth: #d59f84;
+            --earth-hover: #c48c6f;
+            --sage: #acbbb5;
+            --sage-10: rgba(172, 187, 181, 0.12);
+            --sand: #dcd1c4;
+            --white: #ffffff;
+            --border-light: #e8e6e2;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            color: var(--dark-gray);
+            background-color: var(--gray-light);
+            line-height: 1.6;
+            padding-bottom: 160px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Conso Serif', serif;
+            font-weight: 400;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--dark-gray-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--dark-gray);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 0.8rem;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(84, 90, 109, 0.3);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-family: 'Conso Serif', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+        }
+
+        .logo-text span {
+            color: var(--sage);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--dark-gray-light);
+        }
+
+        .portal-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--sky);
+        }
+
+        .account-name {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--dark-gray);
+        }
+
+        .account-name strong {
+            font-weight: 600;
+        }
+
+        /* ─── HERO BANNER ─── */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #e8ddd0;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(84,90,109,0.1) 0%, rgba(84,90,109,0.55) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 2rem;
+            color: var(--white);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 300;
+            letter-spacing: 0.08em;
+        }
+
+        /* ─── TRUST BAR ─── */
+        .trust-bar {
+            background: var(--dark-gray);
+            padding: 0.7rem 2rem;
+        }
+
+        .trust-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.58rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .trust-badge .badge-icon {
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid var(--sage);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.42rem;
+            color: var(--sage);
+            flex-shrink: 0;
+        }
+
+        /* ─── INTRO SECTION ─── */
+        .intro-section {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .intro-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(17,18,22,0.05);
+            border: 1px solid var(--border-light);
+            padding: 1.1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .intro-left h2 {
+            font-size: 1.15rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            margin-bottom: 0.15rem;
+        }
+
+        .intro-left p {
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            opacity: 0.55;
+            letter-spacing: 0.04em;
+        }
+
+        .intro-left p strong {
+            font-weight: 600;
+            color: var(--earth);
+            opacity: 1;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.55rem 1rem;
+            background: var(--white);
+            border: 1.5px solid var(--dark-gray-light);
+            color: var(--dark-gray);
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            border-color: var(--sky);
+            background: var(--sky-10);
+        }
+
+        .btn-primary {
+            background: var(--dark-gray);
+            border-color: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #3d424f;
+            border-color: #3d424f;
+        }
+
+        /* ─── PRICING BANNER ─── */
+        .pricing-banner {
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .pricing-banner-inner {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            box-shadow: 0 1px 4px rgba(17,18,22,0.05);
+        }
+
+        .pricing-stat {
+            text-align: center;
+        }
+
+        .pricing-stat-label {
+            font-size: 0.52rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--dark-gray);
+            opacity: 0.45;
+            margin-bottom: 0.15rem;
+        }
+
+        .pricing-stat-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark-gray-100);
+            letter-spacing: 0.02em;
+        }
+
+        .pricing-stat-value.msrp {
+            font-weight: 200;
+            color: var(--dark-gray);
+            opacity: 0.4;
+            text-decoration: line-through;
+        }
+
+        .pricing-stat-value.margin {
+            color: var(--sage);
+        }
+
+        .pricing-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--dark-gray-light);
+        }
+
+        /* ════════════════════════════════════════
+           DESKTOP: LINE ITEM TABLE
+           ════════════════════════════════════════ */
+
+        .products-section {
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .products-container {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(17,18,22,0.05), 0 4px 14px rgba(17,18,22,0.04);
+            overflow: hidden;
+        }
+
+        /* Column header row */
+        .row-header {
+            display: grid;
+            grid-template-columns: 64px 2.5fr 1.5fr 0.7fr;
+            padding: 0.75rem 1.5rem;
+            background: var(--gray-light-50);
+            border-bottom: 1px solid var(--dark-gray-light);
+            align-items: center;
+        }
+
+        .row-header span {
+            font-size: 0.58rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--dark-gray);
+            opacity: 0.45;
+        }
+
+        .row-header span:last-child {
+            text-align: right;
+        }
+
+        /* ─── PRODUCT ROW (desktop default) ─── */
+        .product-item {
+            display: grid;
+            grid-template-columns: 64px 2.5fr 1.5fr 0.7fr;
+            padding: 0.85rem 1.5rem;
+            align-items: center;
+            border-bottom: 1px solid rgba(221,222,226,0.45);
+            transition: background 0.15s;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item:hover {
+            background: var(--gray-light-50);
+        }
+
+        .product-item.has-qty {
+            background: var(--sky-10);
+        }
+
+        .product-item.has-qty:hover {
+            background: rgba(147,165,208,0.14);
+        }
+
+        /* display:contents wrapper — invisible on desktop, flex on mobile */
+        .item-controls-wrap {
+            display: contents;
+        }
+
+        /* ─── Image (desktop: thumbnail) ─── */
+        .item-image {
+            width: 52px;
+            height: 52px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--gray-light);
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* ─── Info (desktop: name + tagline + truncated desc) ─── */
+        .item-info {
+            padding: 0 1rem 0 0.75rem;
+            min-width: 0;
+        }
+
+        .product-tagline {
+            font-size: 0.52rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--sky);
+            margin-bottom: 0.1rem;
+        }
+
+        .product-name {
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-gray-100);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.15rem;
+        }
+
+        .product-desc {
+            font-size: 0.7rem;
+            color: var(--dark-gray);
+            opacity: 0.5;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ─── Qty controls (desktop: inline presets + stepper) ─── */
+        .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .moq-notice {
+            display: none;
+        }
+
+        .qty-presets {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .qty-preset-btn {
+            padding: 0.3rem 0.5rem;
+            background: var(--gray-light);
+            border: 1.5px solid var(--border-light);
+            color: var(--dark-gray);
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 3px;
+            line-height: 1;
+        }
+
+        .qty-preset-btn:hover {
+            background: var(--sky-10);
+            border-color: var(--sky);
+            color: var(--dark-gray-100);
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid var(--dark-gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .qty-control:focus-within {
+            border-color: var(--sky);
+        }
+
+        .qty-btn {
+            background: var(--gray-light);
+            border: none;
+            width: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+            font-family: 'Lexend Deca', sans-serif;
+            user-select: none;
+        }
+
+        .qty-btn:hover {
+            background: var(--dark-gray-light);
+        }
+
+        .qty-btn:active {
+            background: var(--sky-20);
+        }
+
+        .qty-input {
+            width: 44px;
+            text-align: center;
+            border: none;
+            border-left: 1.5px solid var(--dark-gray-light);
+            border-right: 1.5px solid var(--dark-gray-light);
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--dark-gray-100);
+            padding: 0.4rem 0;
+            background: var(--white);
+            outline: none;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* ─── Row total (desktop) ─── */
+        .item-total {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            text-align: right;
+            letter-spacing: 0.02em;
+            opacity: 0.2;
+            transition: opacity 0.2s;
+        }
+
+        .product-item.has-qty .item-total {
+            opacity: 1;
+            color: var(--dark-gray-100);
+        }
+
+        /* ════════════════════════════════════════
+           MOBILE: TILE / CARD LAYOUT
+           ════════════════════════════════════════ */
+
+        @media (max-width: 900px) {
+            .products-container {
+                background: transparent;
+                box-shadow: none;
+                border-radius: 0;
+                overflow: visible;
+                display: flex;
+                flex-direction: column;
+                gap: 1.1rem;
+            }
+
+            .row-header {
+                display: none;
+            }
+
+            /* Card layout */
+            .product-item {
+                display: flex;
+                flex-direction: column;
+                background: var(--white);
+                border-radius: 8px;
+                border: 1px solid var(--border-light);
+                padding: 0;
+                overflow: hidden;
+                box-shadow: 0 1px 4px rgba(17,18,22,0.05);
+                transition: transform 0.25s, box-shadow 0.25s, border-color 0.2s;
+            }
+
+            .product-item:last-child {
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .product-item:hover {
+                background: var(--white);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(17,18,22,0.08);
+            }
+
+            .product-item.has-qty {
+                background: var(--white);
+                border-color: var(--sky);
+                box-shadow: 0 0 0 1px var(--sky), 0 4px 16px rgba(147,165,208,0.15);
+            }
+
+            .product-item.has-qty:hover {
+                background: var(--white);
+            }
+
+            /* Image: full-width, contain to show full bottle */
+            .item-image {
+                width: 100%;
+                height: 280px;
+                border-radius: 0;
+                background: var(--gray-light);
+            }
+
+            .item-image img {
+                object-fit: contain;
+                padding: 1rem 0;
+                transition: transform 0.4s;
+            }
+
+            .product-item:hover .item-image img {
+                transform: scale(1.03);
+            }
+
+            /* Info block */
+            .item-info {
+                padding: 1.1rem 1.25rem 0.85rem;
+            }
+
+            .product-tagline {
+                font-size: 0.56rem;
+                letter-spacing: 0.16em;
+                margin-bottom: 0.25rem;
+            }
+
+            .product-name {
+                font-family: 'Conso Serif', serif;
+                font-size: 1.3rem;
+                font-weight: 400;
+                letter-spacing: 0.06em;
+                text-transform: none;
+                margin-bottom: 0.3rem;
+            }
+
+            .product-desc {
+                font-size: 0.75rem;
+                opacity: 0.55;
+                white-space: normal;
+                line-height: 1.55;
+            }
+
+            /* Controls area */
+            .item-controls-wrap {
+                display: flex;
+                align-items: flex-end;
+                padding: 1rem 1.25rem 1.15rem;
+                gap: 0.75rem;
+            }
+
+            .item-qty {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+                flex: 1;
+            }
+
+            .moq-notice {
+                display: block;
+                font-size: 0.58rem;
+                color: var(--earth);
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .qty-presets {
+                gap: 0.3rem;
+            }
+
+            .qty-preset-btn {
+                padding: 0.42rem 0.75rem;
+                font-size: 0.7rem;
+                border-radius: 4px;
+            }
+
+            .qty-control {
+                width: fit-content;
+            }
+
+            .qty-btn {
+                width: 36px;
+                font-size: 1rem;
+            }
+
+            .qty-input {
+                width: 50px;
+                font-size: 0.85rem;
+                padding: 0.5rem 0;
+            }
+
+            /* Total aligned bottom-right */
+            .item-total {
+                font-size: 1.05rem;
+                min-width: 80px;
+                text-align: right;
+                align-self: flex-end;
+                padding-bottom: 0.35rem;
+            }
+        }
+
+        /* ─── Small mobile ─── */
+        @media (max-width: 600px) {
+            .item-image {
+                height: 240px;
+            }
+
+            .item-controls-wrap {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .item-qty {
+                flex-direction: column;
+            }
+
+            .qty-presets {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .qty-preset-btn {
+                flex: 1;
+                text-align: center;
+            }
+
+            .item-total {
+                text-align: left;
+                padding-bottom: 0;
+                align-self: flex-start;
+                border-top: 1px solid var(--border-light);
+                padding-top: 0.75rem;
+                width: 100%;
+            }
+        }
+
+        /* ════════════════════════════════════════
+           SHARED: STICKY SUMMARY, MODALS, FORMS
+           ════════════════════════════════════════ */
+
+        /* ─── STICKY ORDER SUMMARY ─── */
+        .order-summary {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 1px solid var(--dark-gray-light);
+            box-shadow: 0 -3px 18px rgba(17,18,22,0.08);
+            z-index: 100;
+        }
+
+        .summary-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .items-count {
+            font-size: 0.72rem;
+            font-weight: 300;
+            color: var(--dark-gray);
+            opacity: 0.55;
+            margin-right: auto;
+        }
+
+        .items-count strong {
+            font-weight: 600;
+        }
+
+        .summary-block {
+            text-align: right;
+        }
+
+        .summary-label {
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--dark-gray);
+            opacity: 0.4;
+            margin-bottom: 0.1rem;
+        }
+
+        .summary-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--dark-gray-100);
+        }
+
+        .summary-value.profit {
+            color: var(--sage);
+        }
+
+        .summary-divider {
+            width: 1px;
+            height: 34px;
+            background: var(--dark-gray-light);
+        }
+
+        .checkout-btn {
+            background: var(--earth);
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.6rem;
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--earth-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(213,159,132,0.35);
+        }
+
+        .checkout-btn:active {
+            transform: translateY(0);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ─── MODAL ─── */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17,18,22,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 8px;
+            max-width: 660px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(17,18,22,0.25);
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dark-gray-100);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--dark-gray);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.15s;
+            opacity: 0.4;
+        }
+
+        .modal-close:hover {
+            background: rgba(0,0,0,0.05);
+            opacity: 0.8;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        /* ─── FORM ─── */
+        .form-section-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-gray);
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--dark-gray);
+            opacity: 0.55;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            background: var(--gray-light-50);
+            border: 1.5px solid var(--border-light);
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-family: 'Lexend Deca', sans-serif;
+            font-weight: 300;
+            color: var(--dark-gray-100);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px rgba(147,165,208,0.12);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--dark-gray);
+            opacity: 0.3;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .ach-notice {
+            background: var(--sky-10);
+            border: 1px solid rgba(147,165,208,0.2);
+            border-radius: 5px;
+            padding: 0.85rem 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .ach-notice p {
+            font-size: 0.72rem;
+            color: var(--dark-gray);
+            opacity: 0.7;
+            line-height: 1.55;
+        }
+
+        .ach-notice strong {
+            font-weight: 600;
+            opacity: 1;
+            color: var(--dark-gray-100);
+        }
+
+        /* ─── ORDER SUMMARY POPUP ─── */
+        .order-summary-popup {
+            background: var(--white);
+            padding: 2.5rem;
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(17,18,22,0.25);
+        }
+
+        .order-summary-popup .order-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .order-summary-popup .order-header h2 {
+            font-size: 1.6rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.4rem;
+        }
+
+        .order-summary-popup .order-header .order-date {
+            font-size: 0.78rem;
+            color: var(--dark-gray);
+            opacity: 0.5;
+        }
+
+        .order-summary-popup .customer-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .order-summary-popup .detail-section h4 {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-gray);
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-summary-popup .detail-section p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--dark-gray-100);
+            font-weight: 300;
+        }
+
+        .order-summary-popup .detail-section p strong {
+            font-weight: 600;
+        }
+
+        .order-summary-popup .order-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .order-summary-popup .order-items h4 {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-gray);
+            opacity: 0.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-summary-popup .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(232,230,226,0.6);
+        }
+
+        .order-summary-popup .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-summary-popup .item-name {
+            font-weight: 500;
+        }
+
+        .order-summary-popup .item-qty {
+            color: var(--dark-gray);
+            opacity: 0.45;
+            margin-left: 0.5rem;
+        }
+
+        .order-summary-popup .item-price {
+            font-weight: 600;
+        }
+
+        .order-summary-popup .order-totals {
+            background: var(--gray-light-50);
+            border: 1px solid var(--border-light);
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-summary-popup .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .order-summary-popup .total-row.grand-total {
+            border-top: 2px solid var(--dark-gray-light);
+            margin-top: 0.75rem;
+            padding-top: 1rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .order-summary-popup .order-notes {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(213,159,132,0.06);
+            border: 1px solid rgba(213,159,132,0.15);
+            border-radius: 6px;
+        }
+
+        .order-summary-popup .order-notes h4 {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-gray);
+            opacity: 0.5;
+            margin-bottom: 0.4rem;
+        }
+
+        .order-summary-popup .order-notes p {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .order-summary-popup .payment-notice {
+            text-align: center;
+            padding: 0.85rem;
+            background: var(--sky-10);
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            font-size: 0.72rem;
+            color: var(--dark-gray);
+            letter-spacing: 0.04em;
+        }
+
+        .order-summary-popup .payment-notice strong {
+            font-weight: 600;
+        }
+
+        .order-summary-popup .popup-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        @media print {
+            .order-summary-popup .popup-actions {
+                display: none;
+            }
+        }
+
+        /* ─── REMAINING RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .header-inner {
+                padding: 0.9rem 1.25rem;
+            }
+
+            .header-divider,
+            .portal-label {
+                display: none;
+            }
+
+            .hero-banner {
+                height: 220px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.4rem;
+            }
+
+            .trust-bar-inner {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .intro-section,
+            .products-section,
+            .pricing-banner {
+                padding: 0 1rem;
+            }
+
+            .intro-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .summary-inner {
+                padding: 0.75rem 1.25rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .items-count {
+                display: none;
+            }
+
+            .checkout-btn {
+                flex: 1;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary-popup {
+                padding: 1.5rem;
+            }
+
+            .order-summary-popup .customer-details {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding-bottom: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .trust-bar {
+                display: none;
+            }
+
+            .pricing-banner-inner {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.75rem 1rem;
+            }
+
+            .pricing-divider {
+                display: none;
+            }
+
+            .pricing-stat {
+                min-width: 80px;
+            }
+
+            .hero-banner {
+                height: 180px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.1rem;
+                letter-spacing: 0.15em;
+            }
+
+            .hero-subtitle {
+                font-size: 0.72rem;
+            }
+
+            .item-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+    <div class="header-inner">
+        <div class="header-left">
+            <a href="wholesale-landing-page.html" class="logo">
+                <div class="logo-mark">ĀV</div>
+                <div class="logo-text">HĀVEN <span>| Wholesale</span></div>
+            </a>
+            <div class="header-divider"></div>
+            <div class="portal-label">Partner Portal</div>
+        </div>
+        <div class="account-name">Welcome, <strong>Bennett Crowley</strong></div>
+    </div>
+</header>
+
+<!-- ─── HERO BANNER ─── -->
+<div class="hero-banner">
+    <img src="images/Group_Five_Products_podium.jpg" alt="Haven Wellness bioregulator peptide collection">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1>Wholesale Ordering</h1>
+            <div class="hero-subtitle">Research-backed bioregulator peptides &mdash; exclusive partner pricing</div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── TRUST BAR ─── -->
+<div class="trust-bar">
+    <div class="trust-bar-inner">
+        <div class="trust-badge"><div class="badge-icon">&#10003;</div>cGMP Certified</div>
+        <div class="trust-badge"><div class="badge-icon">&#10003;</div>Third-Party Tested</div>
+        <div class="trust-badge"><div class="badge-icon">&#10003;</div>COAs Available</div>
+        <div class="trust-badge"><div class="badge-icon">&#10003;</div>ACH Payment</div>
+    </div>
+</div>
+
+<!-- ─── INTRO ─── -->
+<div class="intro-section">
+    <div class="intro-card">
+        <div class="intro-left">
+            <h2>Place Your Order</h2>
+            <p>Select quantities below. <strong>Minimum 6 units per product.</strong> Payment via ACH bank transfer.</p>
+        </div>
+        <div class="toolbar-actions">
+            <button class="btn" onclick="addAllToCart()">Add Min. to All</button>
+            <button class="btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ─── PRICING BANNER ─── -->
+<div class="pricing-banner">
+    <div class="pricing-banner-inner">
+        <div class="pricing-stat">
+            <div class="pricing-stat-label">Wholesale Price</div>
+            <div class="pricing-stat-value">$67.50 <span style="font-size:0.7rem;font-weight:300;opacity:0.5">/unit</span></div>
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-stat">
+            <div class="pricing-stat-label">Retail MSRP</div>
+            <div class="pricing-stat-value msrp">$135.00</div>
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-stat">
+            <div class="pricing-stat-label">Your Margin</div>
+            <div class="pricing-stat-value margin">50%</div>
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-stat">
+            <div class="pricing-stat-label">Profit Per Unit</div>
+            <div class="pricing-stat-value margin">$67.50</div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── PRODUCTS ─── -->
+<div class="products-section">
+    <div class="products-container">
+        <div class="row-header">
+            <span></span>
+            <span>Product</span>
+            <span>Quantity</span>
+            <span>Total</span>
+        </div>
+        <div id="product-list"></div>
+    </div>
+</div>
+
+<!-- ─── STICKY ORDER SUMMARY ─── -->
+<div class="order-summary">
+    <div class="summary-inner">
+        <div class="items-count" id="items-count"><strong>0</strong> units selected</div>
+        <div class="summary-block">
+            <div class="summary-label">MSRP Value</div>
+            <div class="summary-value" id="total-msrp">$0.00</div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-block">
+            <div class="summary-label">Your Cost</div>
+            <div class="summary-value" id="total-cost">$0.00</div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-block">
+            <div class="summary-label">Est. Profit</div>
+            <div class="summary-value profit" id="total-profit">$0.00</div>
+        </div>
+        <button class="checkout-btn" id="checkout-btn" disabled onclick="handleCheckout()">Create Purchase Order</button>
+    </div>
+</div>
+
+<!-- ─── CHECKOUT MODAL ─── -->
+<div id="checkout-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Purchase Order Details</h3>
+            <button class="modal-close" onclick="closeCheckout()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="checkout-form">
+                <div class="form-section-title">Contact Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer-name">Full Name *</label>
+                        <input type="text" id="customer-name" required placeholder="John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email Address *</label>
+                        <input type="email" id="customer-email" required placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number *</label>
+                    <input type="tel" id="customer-phone" required placeholder="(555) 123-4567">
+                </div>
+
+                <div class="form-section-title">Business Information</div>
+                <div class="form-group">
+                    <label for="business-name">Business / Practice Name *</label>
+                    <input type="text" id="business-name" required placeholder="Wellness Clinic LLC">
+                </div>
+                <div class="form-group">
+                    <label for="business-address">Shipping Address *</label>
+                    <input type="text" id="business-address" required placeholder="123 Main Street">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="business-city">City *</label>
+                        <input type="text" id="business-city" required placeholder="Los Angeles">
+                    </div>
+                    <div class="form-group">
+                        <label for="business-state">State *</label>
+                        <input type="text" id="business-state" required placeholder="CA">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="business-zip">ZIP Code *</label>
+                    <input type="text" id="business-zip" required placeholder="90001">
+                </div>
+
+                <div class="form-section-title">Payment &amp; Notes</div>
+                <div class="ach-notice">
+                    <p><strong>ACH Bank Transfer</strong> &mdash; After submitting your purchase order, you will receive an invoice with ACH payment instructions. Orders ship once payment clears.</p>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label for="order-notes">Special Instructions (Optional)</label>
+                    <textarea id="order-notes" rows="3" placeholder="Delivery preferences, special requests, etc."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" onclick="closeCheckout()">Cancel</button>
+            <button class="btn btn-primary" onclick="submitCheckout()">Review Order</button>
+        </div>
+    </div>
+</div>
+
+<!-- ─── ORDER SUMMARY MODAL ─── -->
+<div id="order-summary-modal" class="modal">
+    <div class="order-summary-popup" id="order-summary-content"></div>
+</div>
+
+<script>
+    const MOQ = 6;
+    const INCREMENT = 6;
+
+    const products = [
+        { id: 1, name: "BPC-157", tagline: "Body Protection Compound", desc: "Promotes rapid repair of tendons, ligaments, and muscles while reducing gut inflammation.", msrp: 135.00, wholesale: 67.50, image: "images/BPC-157_Front_Blue.jpg" },
+        { id: 2, name: "Epitalon", tagline: "Longevity Enhancement", desc: "Supports anti-aging, telomere maintenance, and hormonal balance for long-term vitality.", msrp: 135.00, wholesale: 67.50, image: "images/Epitalon_Front_5.jpg" },
+        { id: 3, name: "KPV", tagline: "Inflammation Support", desc: "Potent anti-inflammatory and antimicrobial support, specifically designed to soothe IBD and Crohn's.", msrp: 135.00, wholesale: 67.50, image: "images/KPV_Front_Beige.jpg" },
+        { id: 4, name: "TB4 Frag", tagline: "Regeneration Compound", desc: "Concentrated fragment of Thymosin Beta 4 focused on accelerating tissue repair and immune modulation.", msrp: 135.00, wholesale: 67.50, image: "images/TB4-Frag_Front_Sage.jpg" },
+        { id: 5, name: "Thymogen Alpha-1", tagline: "Immuno Modulating Bioregulator", desc: "Immune system amplifier that boosts T-cell activity and provides antiviral defense.", msrp: 135.00, wholesale: 67.50, image: "images/Thymogen_Alpha-1_Front_Golden.jpg" }
+    ];
+
+    // ─── RENDER ───
+    function renderProducts() {
+        const list = document.getElementById('product-list');
+        list.innerHTML = products.map(p => {
+            return `
+            <div class="product-item" id="card-${p.id}">
+                <div class="item-image">
+                    <img src="${p.image}" alt="${p.name}" loading="lazy">
+                </div>
+                <div class="item-info">
+                    <div class="product-tagline">${p.tagline}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-desc">${p.desc}</div>
+                </div>
+                <div class="item-controls-wrap">
+                    <div class="item-qty">
+                        <div class="moq-notice">Min. order: ${MOQ} units</div>
+                        <div class="qty-presets">
+                            <button class="qty-preset-btn" onclick="setQuantity(${p.id}, 6)">6</button>
+                            <button class="qty-preset-btn" onclick="setQuantity(${p.id}, 12)">12</button>
+                            <button class="qty-preset-btn" onclick="setQuantity(${p.id}, 24)">24</button>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="updateQty(${p.id}, -${INCREMENT})">&#8722;</button>
+                            <input type="number" class="qty-input" id="qty-${p.id}" value="0" min="0" step="${INCREMENT}"
+                                onchange="validateQty(${p.id})" onfocus="this.select()"
+                                aria-label="Quantity for ${p.name}">
+                            <button class="qty-btn" onclick="updateQty(${p.id}, ${INCREMENT})">+</button>
+                        </div>
+                    </div>
+                    <div class="item-total" id="total-${p.id}">&mdash;</div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    renderProducts();
+
+    // ─── QUANTITY ───
+    function setQuantity(id, qty) {
+        document.getElementById('qty-' + id).value = qty;
+        validateQty(id);
+    }
+
+    function updateQty(id, change) {
+        const input = document.getElementById('qty-' + id);
+        let val = parseInt(input.value || 0) + change;
+        if (val < 0) val = 0;
+        input.value = val;
+        validateQty(id);
+    }
+
+    function validateQty(id) {
+        const input = document.getElementById('qty-' + id);
+        let qty = parseInt(input.value || 0);
+        if (qty > 0 && qty < MOQ) qty = MOQ;
+        else if (qty > MOQ && qty % INCREMENT !== 0) qty = Math.ceil(qty / INCREMENT) * INCREMENT;
+        input.value = qty;
+        document.getElementById('card-' + id).classList.toggle('has-qty', qty > 0);
+        updateRowTotal(id);
+        calcTotals();
+    }
+
+    function updateRowTotal(id) {
+        const p = products.find(x => x.id === id);
+        const qty = parseInt(document.getElementById('qty-' + id).value || 0);
+        const total = qty * p.wholesale;
+        document.getElementById('total-' + id).innerHTML = total > 0 ? '$' + total.toFixed(2) : '&mdash;';
+    }
+
+    // ─── TOTALS ───
+    function calcTotals() {
+        let cost = 0, msrp = 0, units = 0;
+        products.forEach(p => {
+            const qty = parseInt(document.getElementById('qty-' + p.id).value || 0);
+            if (qty > 0) { cost += qty * p.wholesale; msrp += qty * p.msrp; units += qty; }
+        });
+        const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('total-cost').textContent = fmt(cost);
+        document.getElementById('total-msrp').textContent = fmt(msrp);
+        document.getElementById('total-profit').textContent = fmt(msrp - cost);
+        document.getElementById('items-count').innerHTML = '<strong>' + units + '</strong> unit' + (units !== 1 ? 's' : '') + ' selected';
+        document.getElementById('checkout-btn').disabled = cost === 0;
+    }
+
+    // ─── QUICK ACTIONS ───
+    function addAllToCart() { products.forEach(p => setQuantity(p.id, MOQ)); }
+
+    function clearCart() {
+        products.forEach(p => {
+            document.getElementById('qty-' + p.id).value = 0;
+            document.getElementById('card-' + p.id).classList.remove('has-qty');
+            updateRowTotal(p.id);
+        });
+        calcTotals();
+    }
+
+    // ─── CHECKOUT ───
+    function handleCheckout() { document.getElementById('checkout-modal').classList.add('active'); }
+    function closeCheckout() { document.getElementById('checkout-modal').classList.remove('active'); }
+
+    function submitCheckout() {
+        const form = document.getElementById('checkout-form');
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        const c = {
+            name: document.getElementById('customer-name').value,
+            email: document.getElementById('customer-email').value,
+            phone: document.getElementById('customer-phone').value,
+            biz: document.getElementById('business-name').value,
+            addr: document.getElementById('business-address').value,
+            city: document.getElementById('business-city').value,
+            state: document.getElementById('business-state').value,
+            zip: document.getElementById('business-zip').value,
+            notes: document.getElementById('order-notes').value
+        };
+
+        const items = products.filter(p => parseInt(document.getElementById('qty-' + p.id).value || 0) > 0)
+            .map(p => { const q = parseInt(document.getElementById('qty-' + p.id).value); return { name: p.name, qty: q, unit: p.wholesale, total: q * p.wholesale, msrp: p.msrp, msrpTotal: q * p.msrp }; });
+
+        const totalCost = items.reduce((s, i) => s + i.total, 0);
+        const totalMsrp = items.reduce((s, i) => s + i.msrpTotal, 0);
+        const totalUnits = items.reduce((s, i) => s + i.qty, 0);
+
+        generateOrderSummary(c, items, totalCost, totalMsrp, totalUnits);
+        closeCheckout();
+        document.getElementById('order-summary-modal').classList.add('active');
+    }
+
+    function generateOrderSummary(c, items, totalCost, totalMsrp, totalUnits) {
+        const date = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2 });
+
+        const itemsHtml = items.map(i => `<div class="order-item"><div><span class="item-name">${i.name}</span><span class="item-qty">&times; ${i.qty}</span></div><span class="item-price">${fmt(i.total)}</span></div>`).join('');
+
+        const notesHtml = c.notes ? `<div class="order-notes"><h4>Order Notes</h4><p>${c.notes}</p></div>` : '';
+
+        document.getElementById('order-summary-content').innerHTML = `
+            <div class="order-header">
+                <h2>HĀVEN WHOLESALE</h2>
+                <p class="order-date">Purchase Order &mdash; ${date}</p>
+            </div>
+            <div class="customer-details">
+                <div class="detail-section"><h4>Contact Information</h4><p><strong>${c.name}</strong><br>${c.email}<br>${c.phone}</p></div>
+                <div class="detail-section"><h4>Ship To</h4><p><strong>${c.biz}</strong><br>${c.addr}<br>${c.city}, ${c.state} ${c.zip}</p></div>
+            </div>
+            <div class="order-items"><h4>Order Items (${totalUnits} units)</h4>${itemsHtml}</div>
+            <div class="order-totals">
+                <div class="total-row"><span>Subtotal (Wholesale)</span><span>${fmt(totalCost)}</span></div>
+                <div class="total-row"><span>Total MSRP Value</span><span>${fmt(totalMsrp)}</span></div>
+                <div class="total-row"><span>Est. Profit at MSRP</span><span style="color:var(--sage)">${fmt(totalMsrp - totalCost)}</span></div>
+                <div class="total-row grand-total"><span>Total Due (ACH)</span><span>${fmt(totalCost)}</span></div>
+            </div>
+            <div class="payment-notice"><strong>Payment Method:</strong> ACH Bank Transfer &mdash; invoice with payment instructions will be sent to <strong>${c.email}</strong></div>
+            ${notesHtml}
+            <div class="popup-actions">
+                <button class="btn" onclick="closeOrderSummary()">Edit Order</button>
+                <button class="btn btn-primary" onclick="confirmOrder()">Confirm Purchase Order</button>
+                <button class="btn" onclick="printOrder()">Print</button>
+            </div>`;
+    }
+
+    function closeOrderSummary() { document.getElementById('order-summary-modal').classList.remove('active'); }
+    function confirmOrder() { alert('Purchase order submitted! You will receive an invoice with ACH payment instructions at the email provided.'); closeOrderSummary(); clearCart(); }
+    function printOrder() { window.print(); }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale Partners | Haven Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Brand Colors */
+            --dark-gray: #545a6d;
+            --dark-gray-light: #dddee2;
+            --gray-light: #fbfaf6;
+            --gray-light-50: #fcfbf8;
+            --dark-gray-100: #111216;
+            
+            /* Accent Colors */
+            --sky: #93a5d0;
+            --earth: #d59f84;
+            --sage: #acbbb5;
+            --sand: #dcd1c4;
+            
+            /* Functional */
+            --white: #ffffff;
+            --text-dark: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            font-weight: 200;
+            letter-spacing: 0.1em;
+            color: var(--dark-gray);
+            background-color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--dark-gray-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--dark-gray);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(84, 90, 109, 0.3);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-gray);
+        }
+
+        .logo-text span {
+            font-weight: 200;
+            color: var(--sage);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sky);
+        }
+
+        .btn-primary {
+            background: var(--earth);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-gray);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: left;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 200;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--sky);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.8;
+        }
+
+        /* Target Customers Section */
+        .customers-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--sage);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            opacity: 0.7;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .customer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .customer-card {
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .customer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--sky);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .customer-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .customer-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .customer-card p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 2rem;
+            background: var(--gray-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .benefit-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sky);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .benefit-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
+        /* Product Categories */
+        .products-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .product-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            position: relative;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .category-card.bioregulator {
+            background: rgba(147, 165, 208, 0.1);
+        }
+
+        .category-card.bioregulator::before {
+            background: var(--sky);
+        }
+
+        .category-card.peptide {
+            background: rgba(213, 159, 132, 0.1);
+        }
+
+        .category-card.peptide::before {
+            background: var(--earth);
+        }
+
+        .category-card.bundle {
+            background: rgba(172, 187, 181, 0.1);
+        }
+
+        .category-card.bundle::before {
+            background: var(--sage);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .category-card p {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
+        .product-count {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--sage);
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 5rem 2rem;
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            position: relative;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--sky);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 auto 1.5rem;
+        }
+
+        .process-step h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 5rem 2rem;
+            background: var(--gray-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--sage);
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            text-transform: none;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            opacity: 0.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--dark-gray);
+            padding: 0.75rem 1.75rem;
+            border: 2px solid var(--dark-gray);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-gray);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray-100);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-about p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            color: var(--sky);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .customer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .customer-grid,
+            .benefits-grid,
+            .product-categories,
+            .process-steps,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-mark">ĀV</div>
+                <div class="logo-text">Haven <span>Wellness</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#customers">For Your Business</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#products">Products</a>
+                <a href="#process">How It Works</a>
+                <a href="#contact" class="btn-primary">Become a Partner</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Premium Bioregulators & Peptides for Your Practice</h1>
+                <p>Partner with Haven Wellness to offer your clients cutting-edge longevity and wellness solutions. Competitive wholesale pricing, expert support, and products backed by science.</p>
+                <a href="#contact" class="btn-primary">Get Wholesale Access</a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">40%+</div>
+                        <div class="stat-label">Profit Margins</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Partner Locations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for hero image -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Customers -->
+    <section id="customers" class="customers-section">
+        <div class="section-container">
+            <div class="section-label">Perfect For</div>
+            <h2 class="section-title">Who We Partner With</h2>
+            <p class="section-subtitle">Haven Wellness products are designed for health and wellness professionals seeking premium, science-backed supplements for their clientele.</p>
+            
+            <div class="customer-grid">
+                <div class="customer-card">
+                    <div class="customer-icon">🏥</div>
+                    <h3>Medical Clinics</h3>
+                    <p>Functional medicine practices, longevity clinics, and anti-aging specialists offering comprehensive wellness programs.</p>
+                </div>
+                
+                <div class="customer-card">
+                    <div class="customer-icon">💆</div>
+                    <h3>Med Spas</h3>
+                    <p>Medical spas and aesthetic centers looking to complement treatments with premium wellness supplements.</p>
+                </div>
+                
+                <div class="customer-card">
+                    <div class="customer-icon">💪</div>
+                    <h3>Gyms & Fitness Centers</h3>
+                    <p>Performance training facilities and wellness gyms focused on optimal health and recovery.</p>
+                </div>
+                
+                <div class="customer-card">
+                    <div class="customer-icon">🧘</div>
+                    <h3>Wellness Centers</h3>
+                    <p>Holistic health centers, chiropractic offices, and integrative wellness practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="benefits-section">
+        <div class="section-container">
+            <div class="section-label">Why Partner With Us</div>
+            <h2 class="section-title">Built for Your Success</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-number">01</div>
+                    <h3>Premium Profit Margins</h3>
+                    <p>Earn 40-50% margins on wholesale orders. Our competitive pricing structure ensures healthy profits while maintaining accessible retail prices for your clients.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-number">02</div>
+                    <h3>Low Minimum Orders</h3>
+                    <p>Start with just $500 minimum order. No inventory burden—order what you need, when you need it. Flexible reordering to match your business rhythm.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-number">03</div>
+                    <h3>Marketing Support</h3>
+                    <p>Access professional product photography, educational materials, social media content, and point-of-sale displays to help you market effectively.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-number">04</div>
+                    <h3>Education & Training</h3>
+                    <p>Comprehensive product training for your team, including mechanism of action, benefits, dosing protocols, and how to discuss with clients.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-number">05</div>
+                    <h3>Science-Backed Quality</h3>
+                    <p>All products third-party tested for purity and potency. Manufactured in cGMP-certified facilities. Full transparency with COAs available.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-number">06</div>
+                    <h3>Dedicated Account Support</h3>
+                    <p>Your dedicated account manager provides personalized support, answers questions, and helps optimize your product selection and inventory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products-section">
+        <div class="section-container">
+            <div class="section-label">Our Product Line</div>
+            <h2 class="section-title">Premium Wellness Solutions</h2>
+            <p class="section-subtitle">Carefully curated bioregulator peptides and longevity supplements designed for optimal health and cellular regeneration.</p>
+            
+            <div class="product-categories">
+                <div class="category-card bioregulator">
+                    <h3>Bioregulator Peptides</h3>
+                    <p>Organ-specific peptides that support cellular regeneration and optimal function. Our flagship product line.</p>
+                    <div class="product-count">12+ Products Available</div>
+                </div>
+                
+                <div class="category-card peptide">
+                    <h3>Specialty Peptides</h3>
+                    <p>Targeted peptide formulations for specific health goals including performance, recovery, and longevity.</p>
+                    <div class="product-count">8+ Products Available</div>
+                </div>
+                
+                <div class="category-card bundle">
+                    <h3>Protocol Bundles</h3>
+                    <p>Curated combinations designed for specific health protocols and treatment programs at special pricing.</p>
+                    <div class="product-count">6+ Bundles Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="process-section">
+        <div class="section-container">
+            <div class="section-label" style="color: var(--sky);">Simple Process</div>
+            <h2 class="section-title">How to Get Started</h2>
+            <p class="section-subtitle" style="color: var(--white); opacity: 0.8;">Four easy steps to begin offering Haven Wellness products to your clients.</p>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Apply to Partner</h3>
+                    <p>Complete our simple wholesale application with your business information and credentials.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Get Approved</h3>
+                    <p>We'll review your application within 24-48 hours and set up your wholesale account.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Place Your Order</h3>
+                    <p>Access our wholesale portal to browse products and place your first order (min $500).</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Start Selling</h3>
+                    <p>Receive your products with marketing materials and begin offering to your clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-container">
+            <div class="section-label">What Partners Say</div>
+            <h2 class="section-title">Trusted by Wellness Professionals</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Haven's bioregulator line has become a cornerstone of our longevity protocols. Our patients love the results, and the wholesale pricing allows us to maintain healthy margins while offering premium products."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Dr. Sarah Mitchell</h4>
+                            <p>Functional Medicine Physician, Mitchell Longevity Clinic</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a med spa, we needed supplements that matched the quality of our aesthetic services. Haven delivered. The marketing support and education materials have been invaluable for our staff and clients."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Jennifer Torres</h4>
+                            <p>Owner, Radiance Medical Spa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The product quality is exceptional, and the wholesale terms are fair. Our performance clients have noticed real improvements in recovery and overall wellness. Haven has been a great partner."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Mike Anderson</h4>
+                            <p>Director, Peak Performance Training Center</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"What sets Haven apart is the education and support. They don't just sell products—they help us understand the science so we can better serve our patients. That's a true partnership."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Dr. James Chen</h4>
+                            <p>Integrative Medicine, Chen Wellness Center</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Partner With Haven?</h2>
+            <p>Join hundreds of health and wellness professionals offering premium bioregulators and peptides to their clients. Let's grow together.</p>
+            <div class="cta-buttons">
+                <a href="mailto:wholesale@haven-wellness.co" class="btn-primary">Apply for Wholesale Account</a>
+                <a href="tel:+18005551234" class="btn-secondary">Call Us: (800) 555-1234</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Haven Wellness</h3>
+                    <p>Your Partner in Optimal Health & Longevity. Premium bioregulator peptides and wellness supplements backed by science.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.6;">*These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any disease.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Wholesale</h4>
+                    <ul>
+                        <li><a href="#benefits">Partner Benefits</a></li>
+                        <li><a href="#products">Product Catalog</a></li>
+                        <li><a href="#process">How to Apply</a></li>
+                        <li><a href="index.html">Portal Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:wholesale@haven-wellness.co">Email Support</a></li>
+                        <li><a href="tel:+18005551234">Call: (800) 555-1234</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="https://haven-wellness.co/about">About Haven</a></li>
+                        <li><a href="https://haven-wellness.co">Main Website</a></li>
+                        <li><a href="#">Quality & Testing</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>&copy; 2026 Haven Wellness. All rights reserved.</div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Wholesale Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
